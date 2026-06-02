@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>타임 전사: 시간 몬스터의 습격!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 코인 흩뿌려지는 이펙트를 담을 컨테이너 -->
+  <div id="coin-animation-container"></div>
+
+  <div class="app-container">
+    <!-- 좌측 게임 패널 -->
+    <div class="game-panel">
+      <div class="game-header">
+        <h1 id="game-title">⚡ 타임 전사: 시간 몬스터의 습격!</h1>
+        <div class="coin-scoreboard">
+          <span class="coin-icon">🪙</span>
+          <span id="coin-count">0</span>
+        </div>
+      </div>
+
+      <!-- 게임 탭 -->
+      <div class="game-tabs">
+        <button class="tab-btn active" id="tab-btn-1" onclick="switchGame(1)">마법 전자레인지</button>
+        <button class="tab-btn" id="tab-btn-2" onclick="switchGame(2)">타임 챌린지</button>
+      </div>
+
+      <!-- 게임 화면들 -->
+      <div class="game-body">
+        <!-- 게임 1: 마법의 전자레인지 요리! -->
+        <div id="game1-area" class="game-area active">
+          <div class="game-intro">
+            <h3>🍳 게임 1: 마법의 전자레인지 요리!</h3>
+            <p>몬스터가 전자레인지 시계를 고장 냈어요! 우측 아날로그 시계 바늘을 보고 정확한 시각을 입력해 요리를 완성하세요!</p>
+          </div>
+          
+          <div class="microwave-container">
+            <div class="microwave-body">
+              <div class="microwave-window">
+                <div id="microwave-food" class="food-empty">🍳 요리 대기 중...</div>
+              </div>
+              <div class="microwave-panel">
+                <div class="microwave-inputs">
+                  <div class="input-wrapper">
+                    <input type="number" id="mw-hour" placeholder="0" min="1" max="12">
+                    <span class="mw-label">시</span>
+                  </div>
+                  <div class="input-wrapper">
+                    <input type="number" id="mw-min" placeholder="0" min="0" max="59">
+                    <span class="mw-label">분</span>
+                  </div>
+                  <div class="input-wrapper">
+                    <input type="number" id="mw-sec" placeholder="0" min="0" max="59">
+                    <span class="mw-label">초</span>
+                  </div>
+                </div>
+                <div class="microwave-buttons">
+                  <button id="btn-mw-start" class="btn-primary" onclick="startMicrowaveGame()">요리 시작!</button>
+                  <button id="btn-mw-submit" class="btn-success" onclick="submitMicrowaveGame()" disabled>요리 완료!</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="game-message-box" id="mw-message">
+            <span class="character-emoji">👾</span> "요리 시작 버튼을 눌러봐!"
+          </div>
+          <div class="hint-toolbox" id="mw-hint-toolbox" style="display: none;">
+            <span class="hint-title">💡 힌트 마법:</span>
+            <button class="btn-hint-toggle off" id="mw-hint-guide-btn" onclick="toggleGameHint('mw', 'guide', this)">📏 점선 힌트</button>
+            <button class="btn-hint-toggle off" id="mw-hint-helper-btn" onclick="toggleGameHint('mw', 'helper', this)">🔢 숫자 힌트</button>
+            <button class="btn-hint-toggle off" id="mw-hint-digital-btn" onclick="toggleGameHint('mw', 'digital', this)">⏰ 디지털 힌트</button>
+          </div>
+        </div>
+
+        <!-- 게임 2: 타임 챌린지: 직접 시계를 돌려라! -->
+        <div id="game2-area" class="game-area">
+          <div class="game-intro">
+            <h3>🛸 게임 2: 타임 챌린지! 직접 시계를 돌려라</h3>
+            <p>드론 박사가 내리는 시각 지시대로 우측 아날로그 시계의 바늘을 직접 드래그하여 맞춘 후 [미션 완료]를 누르세요!</p>
+          </div>
+
+          <div class="drone-challenge-container">
+            <div class="drone-character-box">
+              <div class="drone-svg-container">
+                <div class="mini-drone-icon">🛸</div>
+              </div>
+              <div class="drone-bubble" id="drone-bubble-text">
+                "안녕! 미션 시작 버튼을 눌러봐!"
+              </div>
+            </div>
+            <div class="challenge-actions">
+              <button id="btn-challenge-start" class="btn-primary" onclick="startChallengeGame()">미션 시작!</button>
+              <button id="btn-challenge-submit" class="btn-success" onclick="submitChallengeGame()" disabled>미션 완료!</button>
+            </div>
+            
+            <div class="hint-toolbox" id="chal-hint-toolbox" style="display: none;">
+              <span class="hint-title">💡 힌트 마법:</span>
+              <button class="btn-hint-toggle off" id="chal-hint-guide-btn" onclick="toggleGameHint('chal', 'guide', this)">📏 점선 힌트</button>
+              <button class="btn-hint-toggle off" id="chal-hint-helper-btn" onclick="toggleGameHint('chal', 'helper', this)">🔢 숫자 힌트</button>
+              <button class="btn-hint-toggle off" id="chal-hint-digital-btn" onclick="toggleGameHint('chal', 'digital', this)">⏰ 디지털 힌트</button>
+            </div>
+          </div>
+
+          <div class="treasure-chest-container">
+            <div id="treasure-chest" class="chest-closed">🎁</div>
+            <div class="chest-status-text" id="chest-status">상자가 굳게 잠겨있습니다.</div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- 우측 시계 패널 (기존 시계와 조작판이 힌트 마법서 역할을 함) -->
+    <div class="clock-panel">
+      <div class="clock-panel-header">
+        <h2 id="clock-title">📖 힌트 마법서 시계</h2>
+        <button id="settings-gear-btn" class="gear-btn" onclick="toggleSettingsMenu()">⚙️</button>
+        
+        <!-- 설정 드롭다운 팝업 -->
+        <div id="settings-dropdown" class="settings-dropdown">
+          <h3>⚙️ 표시 설정</h3>
+          <button class="btn-toggle" id="btn-toggle-helper" onclick="toggleState('helper', this, '보조 숫자 ON', '보조 숫자 OFF')">보조 숫자 ON</button>
+          <button class="btn-toggle" id="btn-toggle-guide" onclick="toggleState('guide', this, '점선 ON', '점선 OFF')">점선 ON</button>
+          <button class="btn-toggle" id="btn-toggle-hourHand" onclick="toggleState('hourHand', this, '시침 ON', '시침 OFF')">시침 ON</button>
+          <button class="btn-toggle" id="btn-toggle-minHand" onclick="toggleState('minHand', this, '분침 ON', '분침 OFF')">분침 ON</button>
+          <button class="btn-toggle" id="btn-toggle-secHand" onclick="toggleState('secHand', this, '초침 ON', '초침 OFF')">초침 ON</button>
+        </div>
+
+        <div class="digital-wrapper">
+          <div id="digital" class="digital-display">
+            <span id="digital-hours">12</span>:<span id="digital-mins">00</span>:<span id="digital-secs">00</span>
+          </div>
+          <button class="btn-toggle-digital" id="btn-toggle-digital" onclick="toggleState('digital', this, '디지털 ON', '디지털 OFF')">디지털 ON</button>
+        </div>
+      </div>
+
+      <div class="clock-container">
+        <svg id="clock-svg" class="clock-svg" viewBox="0 0 400 400">
+          <circle cx="200" cy="200" r="160" fill="#ffffff" stroke="var(--glass-border)" stroke-width="4" />
+          <g id="ticks"></g>
+          <g id="guide-lines"></g>
+          <g id="helper-numbers" style="transition: opacity 0.3s;"></g>
+          <g id="hour-numbers"></g>
+          
+          <g id="hour-hand-group" class="clock-hand-group">
+            <line id="hour-hand" class="clock-hand" x1="200" y1="200" x2="200" y2="135" stroke="var(--hour-color)" stroke-width="12" stroke-linecap="round" />
+          </g>
+          <g id="min-hand-group" class="clock-hand-group">
+            <line id="min-hand" class="clock-hand" x1="200" y1="200" x2="200" y2="90" stroke="var(--min-color)" stroke-width="8" stroke-linecap="round" />
+          </g>
+          <g id="sec-hand-group" class="clock-hand-group">
+            <line id="sec-hand" class="clock-hand" x1="200" y1="200" x2="200" y2="75" stroke="var(--sec-color)" stroke-width="4" stroke-linecap="round" />
+          </g>
+          
+          <circle cx="200" cy="200" r="10" fill="var(--hour-color)" />
+        </svg>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-group">
+          <h3>시간 조절</h3>
+          <div class="button-grid">
+            <button class="btn-hour" onclick="adjustTime(-3600)">-1시간</button>
+            <button class="btn-min" onclick="adjustTime(-600)">-10분</button>
+            <button class="btn-sec" onclick="adjustTime(-10)">-10초</button>
+            
+            <button class="btn-hour" onclick="adjustTime(3600)">+1시간</button>
+            <button class="btn-min" onclick="adjustTime(600)">+10분</button>
+            <button class="btn-sec" onclick="adjustTime(10)">+10초</button>
+          </div>
+          <button class="btn-reset" onclick="resetClock()" style="margin-top: 8px; width: 100%; background: linear-gradient(135deg, #ff7675, #d63031); color: #fff; padding: 10px 0;">⏰ 12시 정각 리셋</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
